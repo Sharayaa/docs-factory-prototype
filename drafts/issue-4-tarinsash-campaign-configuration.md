@@ -4,7 +4,7 @@ title: Tarinsash campaign configuration
 
 > **At a glance:** Set up the Tarinsash integration in AppsFlyer, including the credentials it needs and the access token you must refresh.
 
-## Setting up Tarinsash
+## Set up Tarinsash
 
 **Prerequisite:** An account with the partner. If you don't have an account, contact the partner to open one before setting up the integration.
 
@@ -14,7 +14,7 @@ title: Tarinsash campaign configuration
 2. Select the relevant app.
 3. Search for the partner and select **Integrate**.
 4. In the **Integration** tab, turn on the **Activate partner** toggle.\
-   **Note:** The toggle **must stay on (active) as long as you work with the partner**. <Anchor target="_blank" href="/marketers/docs/partner-activation-deactivation">Learn more</Anchor>
+   **Note:** The toggle **must stay on (active) as long as you work with the partner**. <Anchor target="_blank" href="/marketers/docs/partner-activation-deactivation">Learn more about partner activation</Anchor>
 5. Complete **General settings**, as described below.
 
 **To edit an existing integration:** Go to **Collaborate > Partner Integrations > Active integrations** tab.
