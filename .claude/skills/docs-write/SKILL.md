@@ -64,7 +64,7 @@ Read `rules/style-guide.md` and `rules/terminology.md`, if they exist, and follo
 
 ### Mode B: new article
 
-1. **Model the structure on the closest live article** the triage report named, for example a sibling partner article. Use the same headings in the same order, so the new page fits its section.
+1. **Model the structure on the closest live article** the triage report named, for example a sibling partner article. Follow its heading order, so the new page fits its section.
 2. Use ReadMe MDX:
    - frontmatter `title`;
    - no H1;
@@ -74,7 +74,10 @@ Read `rules/style-guide.md` and `rules/terminology.md`, if they exist, and follo
    - **bold** UI labels;
    - `<Callout icon="far fa-circle-exclamation" theme="error">` for an Important callout. The first line of a callout is a `### Title`. A callout contains no tables or code blocks.
 3. End with `## Related articles`, linking only to articles you fetched.
-4. Carry each `[NEEDS VERIFICATION]` claim inline. Where the model article has a step that the ticket doesn't cover, write `[TO CONFIRM: ...]`. Don't copy the other partner's values.
+4. Carry each `[NEEDS VERIFICATION]` claim inline. Don't copy the other partner's values.
+5. **Draft only sections that have sourced content.** Skip any section of the model article whose content you would have to invent, rather than filling it with placeholders.
+   - List skipped sections in the report's **Not drafted** line.
+   - Use `[TO CONFIRM: ...]` only inside a section you are drafting, for a single missing detail. At most 3 in the whole draft. If you need more, the request isn't ready: draft what you can and say so in the hand-off.
 
 ## Step 4: Save and commit on the ticket branch
 
@@ -86,12 +89,13 @@ Read `rules/style-guide.md` and `rules/terminology.md`, if they exist, and follo
 2. Save the draft:
    - Mode A: `drafts/issue-<n>-<article-slug>.md`
    - Mode B: `drafts/issue-<n>-<new-slug>.md`
-3. Save `reports/issue-<n>-draft.md` with:
+3. Save `reports/issue-<n>-draft.md`: the full record for anyone who wants to audit. It is linked from the ticket, not posted. It contains:
    - **What changed:**
      - Mode A: a before/after block of the changed lines only.
      - Mode B: the outline, plus the model article it follows.
    - **Sources:** a table with one row per factual sentence you added or changed (`Sentence | Source (claim # or article) | Quote`).
    - **Open items:** every `[NEEDS VERIFICATION]` and `[TO CONFIRM]` in the draft.
+   - **Not drafted:** sections skipped for lack of a source (Mode B).
 4. Commit and push:
    ```
    git add drafts/issue-<n>-* reports/issue-<n>-draft.md
@@ -101,15 +105,14 @@ Read `rules/style-guide.md` and `rules/terminology.md`, if they exist, and follo
 
 ## Step 5: Post on the ticket
 
-Comment with:
-```
-gh issue comment <n> --body-file reports/issue-<n>-draft.md
-```
-The comment begins with these lines:
+Post a **short** comment: 6 lines at most, readable in 15 seconds. Write it to a temporary file and post it with `gh issue comment <n> --body-file <file>`. Use this template, with no other content:
 ```
 ## Draft ready for review
-**Branch:** `issue-<n>` · **Draft:** [drafts/issue-<n>-<slug>.md](https://github.com/<owner>/<repo>/blob/issue-<n>/drafts/issue-<n>-<slug>.md)
-**Next step:** Step 4, review (`/doc-reviewer review <n>`).
+**What changed:** <one sentence: the change, or "New article: <title>, modelled on <article>">
+**Draft:** [<file name>](https://github.com/<owner>/<repo>/blob/issue-<n>/drafts/issue-<n>-<slug>.md) · **Sources and details:** [report](https://github.com/<owner>/<repo>/blob/issue-<n>/reports/issue-<n>-draft.md)
+**Open items:** <count> to verify: <comma-separated short names>
+**Not drafted:** <sections skipped, or "none">
+**Next step:** review (Step 4).
 ```
 Then:
 ```
