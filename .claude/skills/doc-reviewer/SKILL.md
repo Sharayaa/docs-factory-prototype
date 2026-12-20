@@ -39,7 +39,9 @@ Two commands:
 2. Check out the ticket branch:
    ```
    git fetch origin && git checkout issue-<n> && git pull
+   git merge --no-edit origin/main && git push
    ```
+   The merge brings in the latest rules and scripts. If it conflicts, stop and say so.
    The draft is the single file in `drafts/` that starts with `issue-<n>-`.
 3. Load both rule files in full.
 4. **Mode.** `reports/issue-<n>-draft.md` (written by `docs-write`) says whether this is a change to an existing article or a new article.
