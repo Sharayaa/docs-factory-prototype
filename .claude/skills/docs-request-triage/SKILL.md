@@ -29,7 +29,7 @@ You **do not draft** any content. Drafting is the `docs-write` skill, and it run
 
 Run:
 ```
-gh issue view <n> --json number,title,body,labels,url
+gh issue view <n> --json number,title,body,labels,url,comments
 ```
 The body follows the issue form. Read these sections:
 - `Request type`
@@ -41,7 +41,13 @@ The body follows the issue form. Read these sections:
 
 `_No response_` means the field is empty.
 
-If the issue already has a `triage:` label, tell the user and ask before re-triaging.
+**Re-triage.** If the issue already has a `triage:` label, this is a re-triage:
+- Read every comment posted after the last "## Docs request triage" comment.
+- A reply from the requester (the issue author) can answer the open question.
+- Remove the old `triage:` label before setting the new one.
+- Start the new report with one line: "Re-triage after the requester's reply on <date>."
+
+If no new comment arrived since the last triage, say so and stop. Don't post anything.
 
 ## Step 2: Classify
 
@@ -87,6 +93,9 @@ Give each claim exactly one result:
 | **Partly confirmed** | True only in some cases, or with a different value or condition. Quote it and state the condition. |
 | **Contradicted** | A source states something different. Quote it. |
 | **Not in KB** | No source found. Say what you searched. |
+| **Confirmed by requester** | Only on re-triage. The requester confirmed the claim explicitly in a comment, or attached a spec. Quote the reply and link the comment. The writer still carries it as `[NEEDS VERIFICATION]` until a product check. |
+
+**Copied-claim check.** If a claim about one partner or feature matches the KB text for a different one almost word for word, say so in the Evidence column. In the question, ask the requester to confirm the claim is really theirs.
 
 ## Step 5: Decide the verdict
 
@@ -96,13 +105,15 @@ Apply these in order. The first that matches wins.
    - This comes first, even if an existing article already covers the topic. A requester with wrong facts will repeat them elsewhere (release notes, sales material, support replies), so the wrong claims must go back to them.
    - Don't draft from claims that might be wrong.
    - If the duplicate check found an existing article, name it in the question. For example: should this be a change to that article, or a separate article that links to it?
-2. **Needs info**: a **Change** request whose claims are **Not in KB**. A change to a live article must be backed by a source.
+2. **Needs info**: any claim is **Not in KB**, for any request type.
+   - The requester's word alone isn't a source. Drafting from unconfirmed claims produces a page of placeholders that waits on the same answer.
+   - Ask the requester to confirm the claims, or to attach a spec. For a new feature or partner, ask for both in one question.
 3. **No change** (`triage: no change`): no claim is wrong, and either:
    - a KB article already answers the question; or
    - an existing article already covers the new-article topic.
 
    Give the answer or the existing article. If the existing article is missing something specific, say the requester can open a change request for it.
-4. **Proceed** (`triage: proceed`): every claim is **Confirmed**; or it's a **New article** for a new feature or partner, where **Not in KB** is expected because the requester is the source. List those claims as `[NEEDS VERIFICATION]` for the writer.
+4. **Proceed** (`triage: proceed`): every claim is **Confirmed** or **Confirmed by requester**. List the claims confirmed by the requester as `[NEEDS VERIFICATION]` for the writer.
 
 If the verdict is Proceed for a change, also confirm the change is needed. The target article must not already say it. Quote the part of the article where it would go.
 
