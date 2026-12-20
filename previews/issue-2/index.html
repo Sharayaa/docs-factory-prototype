@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Draft preview #2: About organic and non-organic installs</title>
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+         color: #1f2328; max-width: 860px; margin: 0 auto 60px; padding: 0 24px; line-height: 1.6; }
+  .banner { background: #fff8c5; border: 1px solid #d4a72c; border-radius: 6px; padding: 10px 14px;
+             margin: 24px 0; font-size: 14px; }
+  .banner b { font-weight: 600; }
+  h2 { border-bottom: 1px solid #e1e4e8; padding-bottom: 6px; margin-top: 32px; }
+  code { font-family: SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; background: #f2f3f5;
+          padding: 1px 5px; border-radius: 4px; }
+  table { border-collapse: collapse; margin: 12px 0; font-size: 14px; }
+  th, td { border: 1px solid #d0d7de; padding: 6px 10px; text-align: left; vertical-align: top; }
+  th { background: #f6f8fa; }
+  blockquote { background: #f3f4f6; border-left: 4px solid #9ca3af; margin: 16px 0; padding: 8px 16px;
+               border-radius: 4px; }
+  blockquote p { margin: 4px 0; }
+  .callout { border-left: 4px solid #9ca3af; background: #f3f4f6; padding: 4px 16px; margin: 20px 0; border-radius: 4px; }
+  .callout.error { border-color: #cf222e; background: #ffebe9; }
+  .callout.warn { border-color: #d4a72c; background: #fff8c5; }
+  .callout.info { border-color: #0969da; background: #ddf4ff; }
+  .callout.okay { border-color: #1a7f37; background: #dafbe1; }
+  .callout h3 { margin: 10px 0 4px; font-size: 15px; }
+  .tabs { border: 1px solid #e1e4e8; border-radius: 6px; margin: 16px 0; }
+  .tabbar { display: flex; border-bottom: 1px solid #e1e4e8; background: #fafbfc; }
+  .tabbar button { border: none; background: none; padding: 8px 16px; cursor: pointer; font-size: 14px; }
+  .tabbar button.active { font-weight: 600; border-bottom: 2px solid #1f2328; }
+  .tab { padding: 0 14px; }
+  .img-box { border: 2px dashed #c4c9d0; background: #fafbfc; color: #57606a; padding: 30px 16px;
+              border-radius: 6px; text-align: center; }
+  details.acc { border: 1px solid #e1e4e8; border-radius: 6px; padding: 8px 14px; margin: 10px 0; }
+  .changed { background: #dafbe1; outline: 2px solid #1a7f37; border-radius: 3px; }
+  .flag { background: #fff1e5; color: #9a6700; font-weight: 600; font-size: 12px; padding: 1px 5px; border-radius: 4px; }
+  a { color: #0969da; }
+</style>
+</head>
+<body>
+<div class="banner"><b>Draft preview, not published.</b> Change to an existing article for
+<a href="https://github.com/Sharayaa/docs-factory-prototype/issues/2">ticket #2</a> · branch <code>issue-2</code>
+<span id="legend"></span><br><small>Demo with invented tickets. Not affiliated with AppsFlyer.</small></div>
+<div id="content"></div>
+<script>
+  const src = "# About organic and non-organic installs\n\n\n> **At a glance:** Understand the difference between organic and non-organic installs.\n\n<figure class=\"img-ph\"><div class=\"img-box\">Image<br><small>Alt text: 6453OrganicvsNon-organic.jpg<\/small><\/div><\/figure>\n\nNon-organic users are attributed to the media source motivating the install or engagement. In the case of organic users, there is no media source identified with install or engagement.\n\n<div id=\"organic-vs-non-organic\" />\n\n## Organic vs. non-organic\n\n| Organic installs  <br />Not attributed to media sources                                                                                                                                                                                                                                                                                                                                             | Non-organic installs (NOI)  <br />Attributed to media sources                                                                                                                                                                                                                                                                   |\n| --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |\n| **Not attributed**\u00a0has no media source                                                                                                                                                                                                                                                                                                                                                              | **Attributed** to a media source                                                                                                                                                                                                                                                                                                |\n| **No attribution** due to the following:<ul><li>App was installed without using an attribution link. For example, when the user downloads the app from your site or the app store without engaging with an ad first.<\/li><li>Click and app launch couldn't be matched. For example, when data is not available due to privacy policy, or install was attributed by a different MMP first.<\/li><li>App was installed after the lookback window ended. For example, when the user clicked an ad but installed the app after the click lookback window. Learn more about <a href=\"https://support.appsflyer.com/marketers/docs/set-up-lookback-windows\" target=\"_blank\" rel=\"noopener\">lookback windows<\/a>.<\/li><\/ul> | **Attribution** of an install or launch due to any of the following:<ul><li>Use of an AppsFlyer attribution link<\/li><li>Click and launch are matched by AppsFlyer<\/li><li>Claimed by an SRN<\/li><\/ul>                                                                                                                          |\n|                                                                                                                                                                                                                                                                                                                                                                                                     | **Attribution info:**<ul><li>Uses\u00a0*last-click attribution*: Last ad interaction gets credit for the app install or action.<\/li><li>Only one media source is credited per install.<\/li><li>Learn more about\u00a0<a href=\"https://support.appsflyer.com/marketers/docs/appsflyer-attribution-model\" target=\"_blank\" rel=\"noopener\">AppsFlyer attribution<\/a>.<\/li><\/ul> |\n\n<div data-zendesk-anchors=\"organic-vs-nonorganic=organic-vs-non-organic\" />\n";
+  const marks = ["App was installed after the lookback window ended. For example, when the user cl"];
+  const root = document.getElementById("content");
+  root.innerHTML = marked.parse(src);
+  root.innerHTML = root.innerHTML.replace(/\[(NEEDS VERIFICATION|TO CONFIRM[^\]]*)\]/g,
+    (m) => '<span class="flag">' + m.slice(1, -1) + '</span>');
+  let hits = 0;
+  const norm = (s) => s.replace(/\s+/g, " ").trim();
+  marks.forEach((m) => {
+    const key = norm(m).slice(0, 40);
+    const els = Array.from(root.querySelectorAll("li, p, td, h1, h2, h3, h4, th"))
+      .filter((el) => norm(el.textContent).includes(key));
+    const leaf = els.filter((el) => !els.some((o) => o !== el && el.contains(o)));
+    leaf.forEach((el) => { el.classList.add("changed"); hits++; });
+  });
+  if (marks.length) document.getElementById("legend").innerHTML =
+    ' · <span class="changed">&nbsp;changed text&nbsp;</span> (' + hits + ')';
+  document.querySelectorAll(".tabs").forEach((tabs) => {
+    const panes = Array.from(tabs.querySelectorAll(":scope > .tab"));
+    const bar = document.createElement("div");
+    bar.className = "tabbar";
+    panes.forEach((pane, i) => {
+      const b = document.createElement("button");
+      b.textContent = pane.dataset.title;
+      b.onclick = () => {
+        panes.forEach((p, j) => (p.style.display = j === i ? "" : "none"));
+        bar.querySelectorAll("button").forEach((x, j) => x.classList.toggle("active", j === i));
+      };
+      bar.appendChild(b);
+    });
+    tabs.prepend(bar);
+    if (panes.length) bar.querySelector("button").click();
+  });
+</script>
+</body>
+</html>
