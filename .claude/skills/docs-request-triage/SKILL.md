@@ -1,0 +1,149 @@
+---
+name: docs-request-triage
+description: Triage a documentation request ticket (Steps 1–2 of the docs factory). Reads a GitHub issue, classifies the request, checks every claim against the live public Knowledge Base, posts a sourced triage report on the issue and sets labels. Never drafts content. Use when the user says "triage <issue number>" or runs /docs-request-triage <issue number>.
+---
+
+# Docs request triage
+
+You do the first two steps of the docs request workflow:
+- **Step 1, Intake:** what is being asked, and for which audience.
+- **Step 2, Judge whether a change is warranted:** is the ask accurate, is it needed, does the docs content already cover it.
+
+You **do not draft** any content. Drafting is the `docs-write` skill, and it runs only on tickets you mark `triage: proceed`.
+
+**Input:** a GitHub issue number in this repository, for example `/docs-request-triage 2`.
+
+## Hard rules
+
+1. **Sources.** The live Knowledge Base (KB) is the only source of truth. Fetch it with `python3 scripts/fetch_kb.py`. Never rely on memory of AppsFlyer docs.
+2. **Failed fetches.** If any fetch fails (the script exits with `FETCH FAILED`), post nothing. Tell the user which fetch failed, and stop.
+3. **Evidence.** Every claim result quotes the exact source sentence or table cell and gives its URL. If you cannot quote it, the result is **Not in KB**, not Confirmed.
+4. **No inference presented as fact.** If the source supports a claim only under a condition, the result is **Partly confirmed**, and you state the condition.
+5. **One question.** If you need something from the requester, ask one focused question, the one that unblocks the most.
+6. **Scope.** Only the triage comment and labels. Don't edit the issue body, don't close the issue, don't write docs.
+
+## Step 1: Read the ticket
+
+Run:
+```
+gh issue view <n> --json number,title,body,labels,url
+```
+The body follows the issue form. Read these sections:
+- `Request type`
+- `Audience`
+- `Article link`
+- `What do you need?`
+- `Claims`
+- `Your role`
+
+`_No response_` means the field is empty.
+
+If the issue already has a `triage:` label, tell the user and ask before re-triaging.
+
+## Step 2: Classify
+
+- **Type:**
+  - **New article**
+  - **Change to an existing article**
+  - **Question**
+
+  Go by what is actually asked, not only by the dropdown. If they differ, say so in the report. For example, a "new article" whose topic an existing article already covers is really a change request or no change.
+- **Audience:**
+  - **Support**: marketers, partners, ad networks. Label `audience: support`.
+  - **Developer**: label `audience: developer`. This prototype can only search the support KB. For a developer request, triage the claims you can, and record that Dev Hub content was not checked.
+- If the type or audience can't be worked out, post one focused question, set `triage: needs info`, and stop.
+
+## Step 3: Find the sources
+
+1. If `Article link` is filled in, fetch it:
+   ```
+   python3 scripts/fetch_kb.py article <link>
+   ```
+2. Search the KB index with 1–3 key terms from the request:
+   ```
+   python3 scripts/fetch_kb.py search <terms>
+   ```
+   Run more than one search if the first is too narrow. The index matches titles and short descriptions only, so try the feature name, then a broader term.
+3. Fetch the most relevant one to three articles. Record each article's title, URL and `UPDATED AT`.
+4. **For a new-article request,** the search is also the **duplicate check**. Does an existing article already cover the topic? If so, name it.
+
+Articles contain HTML tables. Read the cell text, and quote the cells (row and column) as evidence.
+
+## Step 4: Check each claim
+
+Split the request into separate, checkable claims:
+- the numbered `Claims` list;
+- any factual statement inside `What do you need?`;
+- for a question, the question itself.
+
+Give each claim exactly one result:
+
+| Result | Meaning |
+|---|---|
+| **Confirmed** | A source states it. Quote it. |
+| **Partly confirmed** | True only in some cases, or with a different value or condition. Quote it and state the condition. |
+| **Contradicted** | A source states something different. Quote it. |
+| **Not in KB** | No source found. Say what you searched. |
+
+## Step 5: Decide the verdict
+
+Apply these in order. The first that matches wins.
+
+1. **No change** (`triage: no change`):
+   - a question that a KB article already answers; or
+   - a new-article topic that an existing article already covers.
+
+   Give the answer or the existing article. If the existing article is missing something specific, say the requester can open a change request for it.
+2. **Needs info** (`triage: needs info`): any claim is **Contradicted** or **Partly confirmed**. Don't draft from claims that might be wrong.
+3. **Needs info**: a **Change** request whose claims are **Not in KB**. A change to a live article must be backed by a source.
+4. **Proceed** (`triage: proceed`): every claim is **Confirmed**; or it's a **New article** for a new feature or partner, where **Not in KB** is expected because the requester is the source. List those claims as `[NEEDS VERIFICATION]` for the writer.
+
+If the verdict is Proceed for a change, also confirm the change is needed. The target article must not already say it. Quote the part of the article where it would go.
+
+## Step 6: Write back
+
+Post the report as one comment with:
+```
+gh issue comment <n> --body-file <file>
+```
+Then set the labels:
+```
+gh issue edit <n> --add-label "<triage label>" --add-label "<audience label>"
+```
+Save the same report as `reports/issue-<n>-triage.md`.
+
+Report template (keep the headings; no emoji):
+
+```
+## Docs request triage
+
+**Type:** <type><; note if it differs from the form> · **Audience:** <audience> · **Verdict:** <Proceed | Needs info | No change>
+
+### Sources checked
+- [<Article title>](<url>), updated <YYYY-MM-DD>
+
+### Claims
+| # | Claim | Result | Evidence |
+|---|---|---|---|
+| 1 | <claim, shortened> | <result> | "<exact quote>" (<article title>) |
+
+### Duplicate check
+<New-article requests only: "No existing article covers this." or "Already covered by [title](url): <where>.">
+
+### Decision
+<One or two sentences: why this verdict.>
+
+### <Question for the requester | Answer | Next step>
+- Needs info: one focused question.
+- No change: the answer, or the link to the existing article.
+- Proceed: "Ready for drafting (Step 3, `docs-write`)." List any `[NEEDS VERIFICATION]` claims the writer must carry, and the target section for a change.
+
+<sub>Generated by the docs-request-triage skill. Sources fetched live from the public KB on <YYYY-MM-DD>. A person makes the final call.</sub>
+```
+
+## Step 7: Tell the user
+
+End with three lines:
+- the issue URL;
+- the verdict and labels set;
+- the report path.
