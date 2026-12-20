@@ -1,0 +1,60 @@
+name: Docs request
+description: Ask the docs team for a new article, a change to an existing article, or an answer to a question.
+title: "[Docs request] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Every request is checked against the live Knowledge Base before anyone writes. List each fact you want in the docs as a separate claim, so it can be checked on its own.
+  - type: dropdown
+    id: request-type
+    attributes:
+      label: Request type
+      options:
+        - New article
+        - Change to an existing article
+        - Question
+    validations:
+      required: true
+  - type: dropdown
+    id: audience
+    attributes:
+      label: Audience
+      description: Who will read the article?
+      options:
+        - Marketer, partner, or ad network (support)
+        - Developer
+    validations:
+      required: true
+  - type: input
+    id: article-link
+    attributes:
+      label: Article link
+      description: The existing article this request is about, if there is one.
+      placeholder: https://support.appsflyer.com/marketers/docs/...
+  - type: textarea
+    id: request
+    attributes:
+      label: What do you need?
+      description: Describe the request in one or two sentences.
+    validations:
+      required: true
+  - type: textarea
+    id: claims
+    attributes:
+      label: Claims
+      description: The facts the article should state, one per line.
+      placeholder: |
+        1. The click-through lookback window defaults to 7 days.
+        2. ...
+  - type: dropdown
+    id: requester-role
+    attributes:
+      label: Your role
+      options:
+        - Product manager
+        - Developer
+        - Product marketing
+        - Technical support
+    validations:
+      required: true
