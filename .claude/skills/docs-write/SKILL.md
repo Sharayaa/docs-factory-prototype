@@ -20,6 +20,18 @@ You do Step 3 of the docs request workflow: locate the article and draft the cha
 5. **Wording.** Say "change", not "update", when describing edits to an existing article.
 6. **Failed fetches.** If a fetch fails, stop and say which one. Don't draft from memory.
 
+## Revision mode (after review feedback)
+
+If the issue has the label `review: changes requested`, this is a revision, not a first draft:
+1. Read the reviewer's `CHANGES:` comment: the latest comment starting with `CHANGES:`.
+2. Check out the existing branch with `git fetch origin && git checkout issue-<n> && git pull`. Don't create a new branch.
+3. Change the draft only as the feedback asks. All hard rules still apply: if the feedback asks for a fact no source supports, add it as `[TO CONFIRM: ...]` and say so.
+4. Add a `## Revision <date>` section to `reports/issue-<n>-draft.md`: the feedback, and a before/after of each change.
+5. Commit `Revise draft for #<n> after review` and push. Post the same short comment as Step 5, with **What changed** describing the revision.
+6. Labels: add `draft: ready for review`, remove `review: changes requested`. Return to `main`.
+
+The triage gate (hard rule 1) still applies: the revision path sets `triage: proceed` again.
+
 ## Step 1: Read the ticket and the triage report
 
 ```
