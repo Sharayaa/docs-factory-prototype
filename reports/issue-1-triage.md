@@ -1,30 +1,27 @@
 ## Docs request triage
 
-**Type:** New article; the topic is already covered by an existing article, so this is effectively a no-change request · **Audience:** Support · **Verdict:** No change
+**Type:** New article; the topic is already covered by an existing article, so this is really a change request or no change · **Audience:** Support · **Verdict:** Needs info
 
 ### Sources checked
 - [Set up lookback windows](https://support.appsflyer.com/marketers/docs/set-up-lookback-windows.md), updated 2026-11-09
-- [Set up the Lookback windows task](https://support.appsflyer.com/marketers/docs/set-up-the-lookback-windows-task.md), updated 2026-11-04 (Data Collaboration Platform only; not a general lookback article)
+- [Set up the Lookback windows task](https://support.appsflyer.com/marketers/docs/set-up-the-lookback-windows-task.md), updated 2026-11-04 (Data Clean Room collaborations only; not the general attribution topic)
 
-Searches run: `lookback window`, `lookback`, `probabilistic attribution` (no match), `probabilistic`, `attribution model`.
+Searches run: `lookback window`, `attribution window`.
 
 ### Claims
 | # | Claim | Result | Evidence |
 |---|---|---|---|
-| 1 | The click-through lookback window defaults to 7 days. | Partly confirmed | Table "Configurable lookback windows per attribution type", row Click-through / Referrer, ID matching, column Default: "7 days". But in row Click-through / Probabilistic modeling (mobile), the Default cell is "Up to 24 hours", and SRNs have their own defaults: "Each SRN has its own default lookback" (for example, Google: "30", X Ads: "14"). (Set up lookback windows). **Condition:** 7 days applies to non-SRN partners using referrer or ID matching. |
-| 2 | The view-through lookback window can be set to up to 7 days. | Partly confirmed | Row View-through / ID matching, column Range: "1-24 hours" with "[Until Dec 15, 2021, the upper bound was 7 days]". Row View-through / Probabilistic modeling (CTV, PC and Console - single platform links), column Range: "Up to 7 days. (Set in the `af_lookback_window` link parameter.)" (Set up lookback windows). **Condition:** 7 days is the maximum only for probabilistic modeling on CTV, PC and Console single-platform links. For standard ID matching, the maximum is 24 hours. |
-| 3 | Probabilistic attribution lookback windows can be configured per media source. | Partly confirmed | For mobile, the window is not configurable: "Has an adaptive duration of up to 24 hours" and "Disregards window duration settings sent on the attribution link". For CTV, PC and Console single-platform links, the Range cell reads "Up to 7 days. (Set in the `af_lookback_window` link parameter.)" (Set up lookback windows). **Condition:** configurable per link only for CTV, PC and Console. Not configurable for mobile. |
+| 1 | The click-through lookback window defaults to 7 days. | Partly confirmed | Table "Configurable lookback windows per attribution type", row Click-through / Referrer, ID matching, column Default: "7 days". But row Click-through / Probabilistic modeling (mobile), Default: "Up to 24 hours", and "Each SRN has its own default lookback" (for example, Google: "30", X Ads: "14"). (Set up lookback windows). **Condition:** 7 days applies to non-SRN attribution links (referrer, ID matching) and CTV/PC/Console probabilistic links, not to SRNs or mobile probabilistic. |
+| 2 | The view-through lookback window can be set to up to 7 days. | Partly confirmed | Row View-through / ID matching, column Range: "1-24 hours" with "[Until Dec 15, 2021, the upper bound was 7 days]". Row View-through / Probabilistic modeling (CTV, PC and Console - single platform links), Range: "Up to 7 days. (Set in the `af_lookback_window` link parameter.)" (Set up lookback windows). **Condition:** 7 days only for CTV, PC and Console single-platform links. For standard ID matching, the maximum is 24 hours. |
+| 3 | Probabilistic attribution lookback windows can be configured per media source. | Partly confirmed | "Has an adaptive duration of up to 24 hours" and "Disregards window duration settings sent on the attribution link"; row Probabilistic modeling (mobile), Range: "Adaptive". Only the CTV/PC/Console rows are set via link parameters (`af_lookback_window`, `af_xplatform_vt_lookback`). (Set up lookback windows). **Condition:** not configurable for mobile; configurable per link only for CTV, PC and Console. |
 
 ### Duplicate check
-Already covered by [Set up lookback windows](https://support.appsflyer.com/marketers/docs/set-up-lookback-windows.md):
-- The "Lookback windows" section defines each window type, for example: "Click lookback window: Maximum period of time after an ad is clicked within which an install can be attributed to the ad."
-- The table "Configurable lookback windows per attribution type" gives the ranges and defaults.
-- The "Lookback window setup" section gives step-by-step setup for SRNs, non-SRNs and OneLink.
+Already covered by [Set up lookback windows](https://support.appsflyer.com/marketers/docs/set-up-lookback-windows.md): the "Lookback windows" section (what each window type is), the "Configurable lookback windows per attribution type" table (ranges and defaults), and the "Lookback window setup" section (SRN, non-SRN and OneLink setup steps).
 
 ### Decision
-The requested article, explaining what lookback windows are and how to configure them, already exists and was updated on 2026-11-09. No new article is needed. All three claims are only partly accurate as written. The existing article gives the correct values and their conditions, so a new article based on these claims would have introduced errors.
+All three claims are only partly accurate as written, so they go back to the requester before anything else. The 7-day view-through limit was removed in December 2021. The requested topic is also already covered by an existing article.
 
-### Answer
-Point marketers to [Set up lookback windows](https://support.appsflyer.com/marketers/docs/set-up-lookback-windows.md). If that article is missing something specific (for example, a recurring marketer question it doesn't answer), open a change request for that article and name the missing item.
+### Question for the requester
+[Set up lookback windows](https://support.appsflyer.com/marketers/docs/set-up-lookback-windows.md) says that view-through is capped at 24 hours (except CTV/PC/Console links), that mobile probabilistic windows are adaptive and not configurable, and that SRNs have their own click-through defaults. Do you have a newer source showing these values have changed? If not, what is missing from that article for marketers, so this can become a change request to it instead of a new article?
 
-<sub>Generated by the docs-request-triage skill. Sources fetched live from the public KB on 2026-12-20. A person makes the final call.</sub>
+<sub>Generated by the docs-request-triage skill. Sources fetched live from the public KB on 2026-12-21. A person makes the final call.</sub>

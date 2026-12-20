@@ -89,13 +89,16 @@ Give each claim exactly one result:
 
 Apply these in order. The first that matches wins.
 
-1. **No change** (`triage: no change`):
-   - a question that a KB article already answers; or
-   - a new-article topic that an existing article already covers.
+1. **Needs info** (`triage: needs info`): any claim is **Contradicted** or **Partly confirmed**.
+   - This comes first, even if an existing article already covers the topic. A requester with wrong facts will repeat them elsewhere (release notes, sales material, support replies), so the wrong claims must go back to them.
+   - Don't draft from claims that might be wrong.
+   - If the duplicate check found an existing article, name it in the question. For example: should this be a change to that article, or a separate article that links to it?
+2. **Needs info**: a **Change** request whose claims are **Not in KB**. A change to a live article must be backed by a source.
+3. **No change** (`triage: no change`): no claim is wrong, and either:
+   - a KB article already answers the question; or
+   - an existing article already covers the new-article topic.
 
    Give the answer or the existing article. If the existing article is missing something specific, say the requester can open a change request for it.
-2. **Needs info** (`triage: needs info`): any claim is **Contradicted** or **Partly confirmed**. Don't draft from claims that might be wrong.
-3. **Needs info**: a **Change** request whose claims are **Not in KB**. A change to a live article must be backed by a source.
 4. **Proceed** (`triage: proceed`): every claim is **Confirmed**; or it's a **New article** for a new feature or partner, where **Not in KB** is expected because the requester is the source. List those claims as `[NEEDS VERIFICATION]` for the writer.
 
 If the verdict is Proceed for a change, also confirm the change is needed. The target article must not already say it. Quote the part of the article where it would go.
