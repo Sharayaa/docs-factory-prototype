@@ -19,7 +19,10 @@ You **do not draft** any content. Drafting is the `docs-write` skill, and it run
 2. **Failed fetches.** If any fetch fails (the script exits with `FETCH FAILED`), post nothing. Tell the user which fetch failed, and stop.
 3. **Evidence.** Every claim result quotes the exact source sentence or table cell and gives its URL. If you cannot quote it, the result is **Not in KB**, not Confirmed.
 4. **No inference presented as fact.** If the source supports a claim only under a condition, the result is **Partly confirmed**, and you state the condition.
-5. **One question.** If you need something from the requester, ask one focused question, the one that unblocks the most.
+5. **One question.** If you need something from the requester, ask exactly one question: one sentence, ending in a single question mark, that the requester can answer in one line.
+   - Ask the question that unblocks the most.
+   - Put the facts the requester needs (what the KB says) in the Decision section, not in the question.
+   - Don't chain a follow-up ("If not, ...").
 6. **Scope.** Only the triage comment and labels. Don't edit the issue body, don't close the issue, don't write docs.
 
 ## Step 1: Read the ticket
@@ -137,7 +140,7 @@ Report template (keep the headings; no emoji):
 <One or two sentences: why this verdict.>
 
 ### <Question for the requester | Answer | Next step>
-- Needs info: one focused question.
+- Needs info: exactly one question (see hard rule 5).
 - No change: the answer, or the link to the existing article.
 - Proceed: "Ready for drafting (Step 3, `docs-write`)." List any `[NEEDS VERIFICATION]` claims the writer must carry, and the target section for a change.
 
