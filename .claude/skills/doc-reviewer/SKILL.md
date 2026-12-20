@@ -23,6 +23,8 @@ Two commands:
 
 ## Rules for both commands
 
+0. **Scratch files** go in `.tmp/` at the repo root (create it if needed; git ignores it). Never write to `/tmp`, because headless runs aren't allowed to.
+
 1. **Rule files.** `rules/style-guide.md` and `rules/terminology.md` are the only source of truth. If either is missing, stop and say so. Never review against remembered rules.
 2. **Markers belong to the PM.** Never change, remove or "fix" a `[NEEDS VERIFICATION]` or `[TO CONFIRM: ...]` marker, or the claim it marks. Facts are settled by the PM, not by style review. List the markers in the report so the reviewer sees them.
 3. **No uncited fixes.** Something that reads badly but breaks no rule goes under **Observations**. It isn't numbered and is never applied.
@@ -45,7 +47,7 @@ Two commands:
    The draft is the single file in `drafts/` that starts with `issue-<n>-`.
 3. Load both rule files in full.
 4. **Mode.** `reports/issue-<n>-draft.md` (written by `docs-write`) says whether this is a change to an existing article or a new article.
-   - **Change:** fetch the live article with `python3 scripts/fetch_kb.py article <url> > /tmp/issue-<n>-base.md`. Review **only the lines the draft adds or changes** compared with it. Wording that was already live is out of scope, even if it breaks a rule. You can mention it in one Observations line.
+   - **Change:** fetch the live article with `python3 scripts/fetch_kb.py article <url> > .tmp/issue-<n>-base.md`. Review **only the lines the draft adds or changes** compared with it. Wording that was already live is out of scope, even if it breaks a rule. You can mention it in one Observations line.
    - **New article:** review every line.
 
 ### Step 2: Dry run
@@ -84,8 +86,8 @@ PM markers don't change the verdict. They're reported separately.
 ### Step 4: Preview
 Render the draft and publish it:
 ```
-python3 scripts/render_preview.py <draft> /tmp/issue-<n>-preview.html --issue <n> [--base /tmp/issue-<n>-base.md]
-scripts/publish_preview.sh <n> /tmp/issue-<n>-preview.html
+python3 scripts/render_preview.py <draft> .tmp/issue-<n>-preview.html --issue <n> [--base .tmp/issue-<n>-base.md]
+scripts/publish_preview.sh <n> .tmp/issue-<n>-preview.html
 ```
 Use `--base` only in Change mode; it highlights the changed text. The second command prints the preview URL. If either command fails, say so and continue without a preview link. Never invent a URL.
 
