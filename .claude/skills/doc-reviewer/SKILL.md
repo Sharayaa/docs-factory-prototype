@@ -135,6 +135,7 @@ Accept only these forms (case-insensitive, at the start of the comment). Anythin
 ### Step 2a: APPROVE
 1. Check out `issue-<n>` and re-read the draft. If it changed since the review commit, stop and ask for a new review.
 2. Apply only the approved fixes. Leave every other byte unchanged.
+   **No fixes to apply:** if the review proposed no fixes, or the reply approves none, skip steps 3 and 4: there is nothing to commit, and the preview is already current. Go to step 5 and say "No fixes to apply" in the comment.
 3. Show a unified diff (`git diff`). Commit `Apply approved review fixes for #<n> (<numbers>)` and push.
 4. Re-render and re-publish the preview (Step 4 of review).
 5. Comment (at most 5 lines): fixes applied and fixes skipped, the preview link, and "Approved by @<login>. Next: Step 6, branch to pull request (not built in this prototype)."

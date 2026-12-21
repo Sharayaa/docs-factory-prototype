@@ -221,7 +221,7 @@ Each skill is a `SKILL.md` file in `.claude/skills/`. Each one does one step, ch
 
 | Reply | What happens |
 |---|---|
-| `APPROVE` | Applies every wording fix, and no [MEANING] fix |
+| `APPROVE` | Applies every wording fix, and no [MEANING] fix. If the review proposed no fixes, it only approves. |
 | `APPROVE 1 3 5-6` | Applies only those fixes, including any [MEANING] fix named |
 | `CHANGES: <text>` | Sends the draft back to `docs-write` |
 | `DISCARD: <reason>` | Deletes the branch and closes the issue |
