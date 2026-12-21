@@ -240,7 +240,7 @@ Each skill is a `SKILL.md` file in `.claude/skills/`. Each one does one step, ch
 | Ticket | Request | Path through the workflow |
 |---|---|---|
 | [#1](https://github.com/Sharayaa/docs-factory-prototype/issues/1) | New article: attribution lookback windows | Needs info: two claims contradicted by the live KB |
-| [#2](https://github.com/Sharayaa/docs-factory-prototype/issues/2) | Explain that late installs count as organic | Proceed → one-row change drafted → review (0 fixes) → awaiting approval |
+| [#2](https://github.com/Sharayaa/docs-factory-prototype/issues/2) | Explain that late installs count as organic | Proceed → one-row change drafted → review (0 fixes) → `APPROVE` → approved with no fixes to apply |
 | [#3](https://github.com/Sharayaa/docs-factory-prototype/issues/3) | Question: lookback when a link has no lookback parameter | No change: the KB answers it |
 | [#4](https://github.com/Sharayaa/docs-factory-prototype/issues/4) | New article: Integrate with Tarinsash | The full loop: needs info → dummy PM reply → re-triage: proceed → new article drafted → review (4 fixes) → `APPROVE 1 4` → fixes applied |
 | [#5](https://github.com/Sharayaa/docs-factory-prototype/issues/5) | New article: change the click-through lookback for a non-SRN partner | No change: an existing article has the steps |
