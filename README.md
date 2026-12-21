@@ -30,141 +30,112 @@ This is an independent prototype built for a job application. It is not an AppsF
 The diagram shows each skill call, each tool or script it calls, what it writes, and the label it sets. Labels are the hand-off: each skill checks for its label before doing anything.
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {"background": "#ffffff", "primaryColor": "#ffffff", "primaryTextColor": "#000000", "primaryBorderColor": "#333333", "lineColor": "#8a8a8a", "textColor": "#000000", "clusterBkg": "#f6f8fa", "clusterBorder": "#8a8a8a", "titleColor": "#000000", "edgeLabelBackground": "#ffffff"}}}%%
 flowchart TD
   %% ---------- Intake ----------
   subgraph INTAKE["Intake"]
-    direction TB
     REQ(["Requester<br/>PM, developer, product marketing or support"]):::person
-    FORM[/"GitHub issue from the Docs request form<br/>type, audience, article link, request, claims, role"/]:::out
     ADAPT["Jira or Zendesk intake adapter"]:::future
+    FORM[/"GitHub issue from the Docs request form<br/>type, audience, article link, request, claims, role"/]:::out
     REQ --> FORM
     ADAPT -.->|"future"| FORM
   end
 
   %% ---------- Steps 1-2 ----------
   subgraph TRIAGE["Steps 1-2: Intake and source check"]
-    direction TB
     T0["Skill call<br/>/docs-request-triage N"]:::skill
     T1[["gh issue view N"]]:::tool
-    T2[["fetch_kb.py article URL<br/>fetch_kb.py search TERMS"]]:::tool
     KB[("Public AppsFlyer KB<br/>llms.txt index and .md articles")]:::ext
+    T2[["fetch_kb.py search TERMS<br/>fetch_kb.py article URL"]]:::tool
     TF["Fetch failed<br/>post nothing and stop"]:::stop
-    T3["Check each claim<br/>Confirmed, Partly confirmed,<br/>Contradicted, Not in KB"]:::skill
-    T4{"Verdict"}
+    T3["Check each claim and quote the source<br/>Confirmed, Partly confirmed,<br/>Contradicted, Not in KB"]:::skill
     T5[/"Triage comment on the issue<br/>reports/issue-N-triage.md"/]:::out
-    T0 --> T1 --> T2
-    T2 <-->|"live fetch"| KB
+    T4{"Verdict"}:::decision
+    L_INFO(["label: triage: needs info"]):::label
+    L_NOCH(["label: triage: no change"]):::label
+    L_PROC(["label: triage: proceed"]):::label
+    T0 --> T1 --> T2 --> T3 --> T5 --> T4
+    KB -->|"live fetch"| T2
     T2 -->|"error"| TF
-    T2 --> T3 --> T4
+    T4 -->|"a claim is wrong,<br/>partly right or unsourced"| L_INFO
+    T4 -->|"KB already covers it"| L_NOCH
+    T4 -->|"every claim confirmed"| L_PROC
   end
   FORM --> T0
-
-  L_INFO(["label: triage: needs info"]):::label
-  L_NOCH(["label: triage: no change"]):::label
-  L_PROC(["label: triage: proceed"]):::label
-  T4 -->|"a claim is wrong,<br/>partly right or unsourced"| L_INFO
-  T4 -->|"KB already covers it"| L_NOCH
-  T4 -->|"every claim confirmed"| L_PROC
-  L_INFO --- T5
-  L_NOCH --- T5
-  L_PROC --- T5
-
-  L_INFO --> ASK(["Requester answers the one question<br/>in an issue comment"]):::person
-  ASK -->|"re-triage"| T0
+  L_INFO --> ASK(["Requester answers<br/>the one question"]):::person
   L_NOCH --> ANS(["Requester gets the answer<br/>or the existing article"]):::person
+  ASK -.->|"re-triage"| T0
 
   %% ---------- Step 3 ----------
   subgraph WRITE["Step 3: Write"]
-    direction TB
-    W0["Skill call<br/>/docs-write N"]:::skill
-    W1{"Has label<br/>triage: proceed?"}
-    WX["Stop: write nothing"]:::stop
+    W0["Skill call<br/>/docs-write N<br/>runs only on triage: proceed"]:::skill
     W2[["git checkout -b issue-N"]]:::tool
-    W3[["fetch_kb.py article URL<br/>fetch every cited source again"]]:::tool
-    W4{"Change or<br/>new article?"}
+    W3[["fetch_kb.py article URL<br/>every cited source again"]]:::tool
+    W4{"Change or<br/>new article?"}:::decision
     W5["Mode A: smallest change<br/>to the live article"]:::skill
     W6["Mode B: new article modelled<br/>on the closest live article"]:::skill
-    W7[/"drafts/issue-N-slug.md<br/>reports/issue-N-draft.md<br/>unconfirmed claims carry NEEDS VERIFICATION"/]:::out
-    W8[["git commit and git push<br/>on branch issue-N"]]:::tool
+    W7[/"drafts/issue-N-slug.md<br/>reports/issue-N-draft.md<br/>NEEDS VERIFICATION markers kept"/]:::out
+    W8[["git commit and git push<br/>branch issue-N"]]:::tool
     W9[/"Comment: Draft ready for review"/]:::out
-    W0 --> W1
-    W1 -->|"no"| WX
-    W1 -->|"yes"| W2 --> W3 --> W4
+    L_DRAFT(["label: draft: ready for review"]):::label
+    W0 --> W2 --> W3 --> W4
     W4 -->|"change"| W5 --> W7
     W4 -->|"new"| W6 --> W7
-    W7 --> W8 --> W9
+    W7 --> W8 --> W9 --> L_DRAFT
   end
   L_PROC --> W0
-  W9 --> L_DRAFT(["label: draft: ready for review"]):::label
 
   %% ---------- Step 4 ----------
   subgraph REVIEW["Step 4: Agentic review"]
-    direction TB
-    R0["Skill call<br/>/doc-reviewer review N"]:::skill
+    R0["Skill call<br/>/doc-reviewer review N<br/>runs only on draft: ready for review"]:::skill
     R1[["git checkout issue-N<br/>git merge origin/main"]]:::tool
-    RULES[("rules/style-guide.md<br/>rules/terminology.md")]:::ext
-    R2{"Change or<br/>new article?"}
+    R2{"Change or<br/>new article?"}:::decision
     R3[["fetch_kb.py article URL<br/>live base: review changed lines only"]]:::tool
+    RULES[("rules/style-guide.md<br/>rules/terminology.md")]:::ext
     R4["Dry run: numbered fixes,<br/>each cites a rule;<br/>MEANING tag if it could change meaning"]:::skill
     R5[/"reports/issue-N-review.md"/]:::out
     R6[["render_preview.py<br/>publish_preview.sh"]]:::tool
     PAGES[("GitHub Pages<br/>previews/issue-N/")]:::ext
-    R7[/"Comment: Review verdict, preview link,<br/>top fixes, reply options"/]:::out
+    R7[/"Comment: verdict, preview link,<br/>top fixes, reply options"/]:::out
+    L_AWAIT(["label: review: awaiting approval<br/>the agent stops here"]):::label
     R0 --> R1 --> R2
-    RULES --> R4
     R2 -->|"change"| R3 --> R4
     R2 -->|"new: every line"| R4
-    R4 --> R5 --> R6 --> PAGES
-    R6 --> R7
+    RULES --> R4
+    R4 --> R5 --> R6 --> R7 --> L_AWAIT
+    R6 --> PAGES
   end
   L_DRAFT --> R0
-  R7 --> L_AWAIT(["label: review: awaiting approval<br/>the agent stops here"]):::label
 
   %% ---------- Step 5 ----------
   subgraph HUMAN["Step 5: Human review"]
-    direction TB
     H0(["Writer with write access<br/>replies on the issue"]):::person
-    H1["Skill call<br/>/doc-reviewer respond N"]:::skill
-    H2{"Reply"}
+    H1["Skill call<br/>/doc-reviewer respond N<br/>runs only on review: awaiting approval"]:::skill
+    H2{"Reply"}:::decision
     H3["Apply only the approved fixes<br/>bare APPROVE never applies a MEANING fix"]:::skill
     H4[/"git diff, commit and push<br/>preview published again<br/>comment: fixes applied and skipped"/]:::out
+    L_APPR(["label: review: approved"]):::label
     H5[/"Comment: feedback received,<br/>back to drafting"/]:::out
+    L_CHG(["labels: review: changes requested<br/>and triage: proceed"]):::label
     H6[["git push origin --delete issue-N<br/>gh issue close N"]]:::tool
     H7["Reply lists the accepted forms<br/>and stops"]:::stop
     H0 --> H1 --> H2
-    H2 -->|"APPROVE or<br/>APPROVE 1 3"| H3 --> H4
-    H2 -->|"CHANGES: text"| H5
+    H2 -->|"APPROVE or<br/>APPROVE 1 3"| H3 --> H4 --> L_APPR
+    H2 -->|"CHANGES: text"| H5 --> L_CHG
     H2 -->|"DISCARD: reason"| H6
     H2 -->|"anything else"| H7
   end
   L_AWAIT --> H0
-  H4 --> L_APPR(["label: review: approved"]):::label
-  H5 --> L_CHG(["labels: review: changes requested<br/>and triage: proceed"]):::label
-  L_CHG -->|"revision mode on the same branch"| W0
+  L_CHG -.->|"revision mode, same branch"| W0
 
   %% ---------- Step 6 ----------
   subgraph SHIP["Step 6: Ship (future)"]
-    direction TB
     S1["Open a pull request"]:::future
     S2["ReadMe preview"]:::future
     S3["Merge and publish"]:::future
     S1 --> S2 --> S3
   end
   L_APPR -.-> S1
-
-  %% ---------- Legend ----------
-  subgraph LEGEND["Legend"]
-    direction LR
-    K1(["Person"]):::person
-    K2["Skill call or skill step"]:::skill
-    K3[["Tool or script call"]]:::tool
-    K4[/"Output: file or comment"/]:::out
-    K5(["GitHub label"]):::label
-    K6[("External source or store")]:::ext
-    K7{"Decision"}
-    K8["Stop"]:::stop
-    K9["Future"]:::future
-  end
 
   classDef person fill:#fff4d6,stroke:#b38600,color:#000
   classDef skill fill:#dbe9ff,stroke:#1f5fbf,color:#000
@@ -173,8 +144,23 @@ flowchart TD
   classDef label fill:#f1e4ff,stroke:#6a3fa0,color:#000
   classDef ext fill:#ffffff,stroke:#333333,color:#000
   classDef stop fill:#fde2e2,stroke:#b42318,color:#000
+  classDef decision fill:#ffffff,stroke:#333333,color:#000
   classDef future fill:#ffffff,stroke:#999999,color:#666666,stroke-dasharray:5 5
 ```
+
+**How to read the diagram:**
+
+| Shape | Means |
+|---|---|
+| Yellow pill | Person |
+| Blue box | Skill call, or a step inside a skill |
+| Grey box with double sides | Tool or script call |
+| Green slanted box | Output: a file or an issue comment |
+| Purple pill | GitHub label: the hand-off to the next skill |
+| White cylinder | External source or store |
+| Diamond | Decision |
+| Red box | Stop |
+| Dashed box or arrow | Future work, or a loop back to an earlier step |
 
 ### Labels
 
