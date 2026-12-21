@@ -245,6 +245,9 @@ Each skill is a `SKILL.md` file in `.claude/skills/`. Each one does one step, ch
 | [#4](https://github.com/Sharayaa/docs-factory-prototype/issues/4) | New article: Integrate with Tarinsash | The full loop: needs info → dummy PM reply → re-triage: proceed → new article drafted → review (4 fixes) → `APPROVE 1 4` → fixes applied |
 | [#5](https://github.com/Sharayaa/docs-factory-prototype/issues/5) | New article: change the click-through lookback for a non-SRN partner | No change: an existing article has the steps |
 | [#6](https://github.com/Sharayaa/docs-factory-prototype/issues/6) | Question: steps to create a OneLink link with the AI Assistant | No change: the OneLink article has the steps |
+| [#9](https://github.com/Sharayaa/docs-factory-prototype/issues/9) | AI Assistant: add OneLink link creation and its daily limit (the demo video) | Needs info: the requested limit contradicts the KB → PM confirms it is wrong → still needs info until the PM gives the correct limit → proceed → change drafted → review (0 fixes, 2 claims left for the PM) → `APPROVE` → approved |
+
+#7 and #8 are earlier recording attempts of #9, closed.
 
 ## How to run it
 
